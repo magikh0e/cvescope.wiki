@@ -36,6 +36,14 @@ the installed build using dpkg's own version ordering. A few rules:
 This applies to `dpkg` items with os-release, osquery `deb_packages`, and Debian/Ubuntu VMs found
 through Proxmox. Only the releases your inventory runs are downloaded.
 
+## Records with no versions: NVD
+
+Some records name your product but give no usable versions. If you turn on the optional NVD
+lookup ([Data Sources](Data-Sources#optional-nvd-lookup)), cvescope uses NVD's CPE ranges for
+those before guessing from the description. Your version inside a range → **affected** (still
+**check** for a backported build), outside every range → **not_affected**, and the reason says
+the answer came from NVD.
+
 ## Version formats it copes with
 
 CVE records spell versions every which way. cvescope handles:

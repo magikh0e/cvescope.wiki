@@ -71,6 +71,12 @@ min_tier = "act"
 host = "127.0.0.1"
 port = 8096
 allowed_hosts = []            # extra Host names if you bind wider (put auth in front!)
+stale_after_hours = 12        # banner when the last full sync is older than this
+
+[nvd]                         # optional, see Data Sources
+enabled = false
+api_key_env = "NVD_API_KEY"   # optional, or api_key_file
+max_per_run = 40
 
 [[inventory]]                 # one block per collector, see Collectors
 type = "static"

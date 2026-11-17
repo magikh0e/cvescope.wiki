@@ -16,7 +16,21 @@ redistribute any of their data; each feed keeps its own terms.
 | [Debian security tracker](https://security-tracker.debian.org/) (OSV export) | Fixed package version per CVE per Debian release | ~80 MB, only if you run Debian |
 | [Ubuntu OVAL](https://security-metadata.canonical.com/oval/) | Fixed package version per CVE per Ubuntu release | ~2 MB per release you run |
 
-The NVD isn't used. Its analysis backlog means it often lags the CVE List itself.
+## Optional: NVD lookup
+
+The NVD isn't a feed here. Its analysis backlog means it often lags the CVE List itself. It does
+help with one thing: some CVE records carry no usable version data (old MITRE-era records, vendors
+that list only their own rebuilds), while NVD's analysts add CPE ranges with exact fixed versions.
+
+With `[nvd] enabled = true`, cvescope asks NVD about those records after each match, but only for
+matches that are still **check** and showing up in act now or watch, then matches again with the
+ranges. It's off by default because each lookup tells NIST a CVE ID you care about.
+
+- Without an API key NVD allows 5 requests per 30 seconds, so 40 lookups take about 4 minutes.
+  A key (`api_key_env` or `api_key_file`) raises that tenfold. A rejected key falls back to
+  keyless for that run.
+- `max_per_run` (default 40) caps lookups per sync.
+- Answers are cached. One with no ranges yet is asked again after 7 days, the rest after 60.
 
 ## GitHub PoCs are never fetched
 
