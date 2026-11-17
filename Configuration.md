@@ -85,22 +85,40 @@ Keys every `[[inventory]]` block accepts: `name`, `aliases = ["vendor:product", 
 
 ## Scheduling
 
-Run `cvescope sync` every few hours.
+Run `cvescope sync` every few hours. `--log FILE` appends everything a run prints to a file
+(rotated at 5 MB, errors included with their traceback), which is what you want when nothing is
+watching the console. It's a global option, so it goes before the command.
 
 Linux / macOS, cron:
 
 ```
-0 */3 * * * cvescope sync >> ~/.local/share/cvescope/sync.log 2>&1
+0 */3 * * * cvescope --log ~/.local/share/cvescope/sync.log sync
 ```
 
-Windows, Task Scheduler:
+Windows, Task Scheduler. In PowerShell, after `pip install .`:
 
-```
-schtasks /Create /SC HOURLY /MO 3 /TN cvescope-sync /TR "cvescope sync" /F
+```powershell
+$py = (Get-Command pythonw).Source
+$a  = New-ScheduledTaskAction -Execute $py -Argument "-m cvescope --log `"$env:LOCALAPPDATA\cvescope\sync.log`" sync"
+$t  = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(5) -RepetitionInterval (New-TimeSpan -Hours 3)
+$s  = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
+Register-ScheduledTask -TaskName cvescope-sync -Action $a -Trigger $t -Settings $s
 ```
 
-If you run from a checkout instead of `pip install`, set the task's "Start in" folder to the
-repo and use `python -m cvescope sync`.
+What those settings buy you:
+
+- `pythonw` runs it without a console window popping up every three hours.
+- `-StartWhenAvailable` catches up on a run the PC slept through.
+- `-MultipleInstances IgnoreNew` stops a slow run from overlapping the next one.
+- Registered this way, the task runs as you while you're logged in, so it sees your config and
+  any `*_env` variables your collectors use.
+
+Running from a checkout instead of `pip install`? Add `-WorkingDirectory <repo>` to
+`New-ScheduledTaskAction`. Using a config outside the default location? Add `--config <path>`
+next to `--log`.
+
+Check on it with `Get-ScheduledTaskInfo cvescope-sync` (`LastTaskResult` 0 means success) and the
+end of the log file.
 
 ## Keeping the page private
 
