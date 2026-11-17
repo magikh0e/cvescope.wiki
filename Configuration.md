@@ -72,6 +72,7 @@ host = "127.0.0.1"
 port = 8096
 allowed_hosts = []            # extra Host names if you bind wider (put auth in front!)
 stale_after_hours = 12        # banner when the last full sync is older than this
+read_only = false             # true: no Acknowledge buttons, every write refused
 
 [nvd]                         # optional, see Data Sources
 enabled = false

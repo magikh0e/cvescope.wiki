@@ -59,3 +59,27 @@ sent or not, so nothing piles up.
 - `cvescope notify --test` sends one test message to every channel.
 - `cvescope sync --dry-run` prints what it would send and leaves the changes pending.
 - With no channels configured, alerts print to the console.
+
+## Acknowledging what you've handled
+
+Some act-now entries are things you've already dealt with: a fix Microsoft made opt-in that
+you've turned on, a service you've firewalled off, an upgrade that's booked. Acknowledge them
+and they leave act now, watch, the counts and the alerts:
+
+```
+cvescope ack CVE-2013-3900 --item minitop -m "applied the opt-in fix"
+cvescope ack CVE-2024-23897 -m "CLI disabled, upgrading Saturday" --days 7
+cvescope acks              # what's acknowledged, and whether it still holds
+cvescope unack CVE-2024-23897
+```
+
+Or open the CVE on the page and use **Acknowledge** under "Your inventory". Without `--item`,
+`ack` covers every item the CVE shows up on.
+
+An acknowledgement comes back by itself when its end date passes (the end date is optional), or
+when the evidence gets worse than it was when you acknowledged it: a higher tier, a new kind of
+exploitation evidence (added to KEV, a first Metasploit module, SSVC raised), or a **check**
+that turns out **affected**. The page and `cvescope report` then show it again with the reason.
+More of the same evidence (another GitHub PoC, EPSS moving within its tier) and a new version
+of the item, such as a monthly Windows build, don't bring it back. Each acknowledgement and
+removal is kept in the CVE's history. "Show acknowledged" on the page lists the hidden ones.
