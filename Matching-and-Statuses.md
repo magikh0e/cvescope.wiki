@@ -50,6 +50,10 @@ CVE records spell versions every which way. cvescope handles:
 - CNAs that set `defaultStatus: affected` next to a single "below the fix" range (read as
   "older than the fix", not "every other version").
 
+Apps that update themselves (Chrome, Edge, Firefox, Thunderbird, VS Code, Signal, Telegram,
+Bitwarden) get one more rule: a record with no version data that's more than a year old counts as
+**not_affected**, since any build that's still updating is long past it.
+
 When a record has no version data at all, cvescope reads the description. If every version named
 next to the product is older than yours ("OpenSSL 1.0.1 before 1.0.1g"), the CVE is ruled out.
 Open-ended wording ("and later", "since") stays **check**.

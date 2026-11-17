@@ -55,6 +55,13 @@ The CVE List hasn't been imported. Run `cvescope sync` and let the first downloa
 cvescope was off long enough that the daily CVE List deltas it needs are gone. `--rebaseline`
 downloads the full snapshot again.
 
+### The page shows a red "last sync" banner
+
+The last full sync is older than `serve.stale_after_hours`, or none has run since you upgraded.
+Check the scheduled task (`Get-ScheduledTaskInfo cvescope-sync` on Windows, the cron log
+elsewhere) and the end of the sync log. An amber banner means the last sync ran but a feed or
+collector failed; it names which one, and `cvescope inventory -v` or `cvescope sync -v` shows why.
+
 ### The page says `bad host`
 
 You opened it under a name it doesn't serve: it only answers on 127.0.0.1 and localhost by

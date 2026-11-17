@@ -10,9 +10,11 @@ Every match that isn't ruled out lands in one tier:
 | **Watch** | Public exploit code (Exploit-DB, a GitHub PoC, your own archive), a Metasploit auxiliary module, a Nuclei template, SSVC "poc", or EPSS at or above `tiers.epss_watch_pct` (default top 10%) |
 | **Info** | It matches, but nothing suggests anyone is using it |
 
-The page shows act now and watch by default, and the "include info" box adds the rest. Items
-flagged as distro builds (backported fixes, like a Proxmox kernel) that are **check** with no
-exploitation evidence stay out of the lists entirely: they'd only be noise.
+The page shows act now and watch by default, and the "include info" box adds the rest.
+
+A **check** on a distro or vendor build (a Proxmox kernel, the FreeBSD base, a package no tracker
+answered) means "upstream says affected, the vendor may have patched it". Those only show up when
+they reach **act now**, meaning real exploitation. A PoC or a high EPSS alone isn't enough.
 
 EPSS and KEV describe the internet at large, not your network. A KEV entry for something only
 reachable on your LAN is still worth patching, just maybe not tonight.

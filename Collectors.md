@@ -56,9 +56,13 @@ own security tracker decides fixed or affected, backported fixes included (see
 [[inventory]]
 type = "dpkg"
 name = "web1"
-command = ["ssh", "web1", "cat /etc/os-release; echo ---; dpkg-query -W -f='${Package} ${Version} ${source:Package}\\n'"]
+command = ["ssh", "web1", "cat /etc/os-release; echo ---; dpkg-query -W -f='${db:Status-Abbrev} ${Package} ${Version} ${source:Package}\\n'"]
 # packages = "all"     # every source package; default is the ~60 cvescope has names for
 ```
+
+Keep the `${db:Status-Abbrev}` column. `dpkg-query -W` also lists packages that were removed but
+left their config files behind (`rc`), and without the status cvescope can't tell them from
+installed ones (`ii`). After a release upgrade there can be hundreds of those.
 
 **`osquery`**: installed programs and packages. Two modes:
 

@@ -120,6 +120,23 @@ next to `--log`.
 Check on it with `Get-ScheduledTaskInfo cvescope-sync` (`LastTaskResult` 0 means success) and the
 end of the log file.
 
+## Knowing the schedule still works
+
+Every full `cvescope sync` records when it finished and which feeds or collectors failed. The
+page's header shows "synced N ago", and a banner appears when:
+
+- the last full sync is older than `serve.stale_after_hours` (default 12);
+- no full sync has been recorded yet; or
+- a feed or collector failed in the last run (it names which).
+
+`cvescope status` prints the same. With syncs every 3 hours, the default means four missed runs
+before it complains.
+
+```toml
+[serve]
+stale_after_hours = 12
+```
+
 ## Keeping the page private
 
 `cvescope serve` binds to 127.0.0.1 and rejects requests whose Host header isn't the address it
