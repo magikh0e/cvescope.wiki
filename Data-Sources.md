@@ -1,0 +1,33 @@
+# Data Sources
+
+cvescope downloads public feeds at run time and keeps them in its local database. It doesn't
+redistribute any of their data; each feed keeps its own terms.
+
+| Feed | What it adds | Size / cadence |
+|---|---|---|
+| [CVE List](https://github.com/CVEProject/cvelistV5) | Every CVE record, including CISA Vulnrichment (SSVC, CPEs, CVSS) | ~660 MB once, then hourly or end-of-day delta zips |
+| [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | Confirmed exploitation in the wild | ~2 MB, fetched only when it changes |
+| [FIRST EPSS](https://www.first.org/epss/) | Daily probability of exploitation in the next 30 days | ~3 MB a day |
+| [Metasploit](https://github.com/rapid7/metasploit-framework) module metadata | Weaponized exploits and scanners | ~11 MB, only when it changes |
+| [Nuclei templates](https://github.com/projectdiscovery/nuclei-templates) `cves.json` | Mass-scannable checks | ~2 MB |
+| [Exploit-DB](https://gitlab.com/exploit-database/exploitdb) index | Published exploit code | ~10 MB |
+| [PoC-in-GitHub](https://github.com/nomi-sec/PoC-in-GitHub) | GitHub repos claiming a PoC (metadata only) | ~85 MB shallow clone, needs git |
+| Your own folders | Any file that mentions a CVE ID | Local; only new files after the first scan |
+| [Debian security tracker](https://security-tracker.debian.org/) (OSV export) | Fixed package version per CVE per Debian release | ~80 MB, only if you run Debian |
+| [Ubuntu OVAL](https://security-metadata.canonical.com/oval/) | Fixed package version per CVE per Ubuntu release | ~2 MB per release you run |
+
+The NVD isn't used. Its analysis backlog means it often lags the CVE List itself.
+
+## GitHub PoCs are never fetched
+
+Fake proof-of-concept repos that drop malware on whoever runs them are a long-running trick.
+cvescope lists PoC repos from the index's metadata and flags the usual tells: no stars or forks,
+no description, a pitch to download a release or make contact, created within two days of
+disclosure. It never clones or opens them. Read the code first, and run it only in a throwaway VM.
+
+## Keeping current
+
+`cvescope sync` applies whatever changed since the last run: CVE List deltas, a new KEV catalog,
+today's EPSS scores, and so on. `cvescope status` shows when each feed last succeeded and any
+error. `cvescope sync --only kev,epss` refreshes just those feeds, and `--rebaseline` re-imports
+the full CVE List.
