@@ -63,6 +63,19 @@ Check the scheduled task (`Get-ScheduledTaskInfo cvescope-sync` on Windows, the 
 elsewhere) and the end of the sync log. An amber banner means the last sync ran but a feed or
 collector failed; it names which one, and `cvescope inventory -v` or `cvescope sync -v` shows why.
 
+### `another sync is running; not starting a second one`
+
+Another `cvescope sync` holds the lock: the schedule, a terminal, or the page's **sync now**
+button. Let it finish. The lock belongs to the running process and goes away when it ends,
+even if it crashes, so there's no lock file to delete. If no sync is running and you still see
+this, check for a hung `cvescope` process (Task Manager, or `ps aux | grep cvescope`).
+
+### "sync now" shows `sync failed`
+
+The strip under the header shows the exit code and the last line the sync printed; hover it
+for more. The full output is in `sync-web.log` in the data directory. A run that fails before
+the log opens (a broken config, say) leaves its message in `sync-web.err` next to it.
+
 ### The page says `bad host`
 
 You opened it under a name it doesn't serve: it only answers on 127.0.0.1 and localhost by

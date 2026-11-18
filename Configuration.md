@@ -76,7 +76,7 @@ host = "127.0.0.1"
 port = 8096
 allowed_hosts = []            # extra Host names if you bind wider (put auth in front!)
 stale_after_hours = 12        # banner when the last full sync is older than this
-read_only = false             # true: no Acknowledge buttons, every write refused
+read_only = false             # true: no Acknowledge or sync now buttons, every write refused
 
 [nvd]                         # optional, see Data Sources
 enabled = false
@@ -159,6 +159,15 @@ page's header shows "synced N ago", and a banner appears when:
 
 `cvescope status` prints the same. With syncs every 3 hours, the default means four missed runs
 before it complains.
+
+The **sync now** button next to "synced N ago" runs the same full sync in the background, shows
+its progress, and reloads the page's data when it ends. Its output goes to `sync-web.log` in the
+data directory.
+
+One sync runs at a time. `cvescope sync` holds a lock file in the data directory while it
+runs, so the schedule, a terminal and the page's button never overlap: a second sync says
+another one is running and exits with status 1. The lock goes away with the process, so a sync
+that crashed or was killed can't leave it stuck.
 
 ```toml
 [serve]
