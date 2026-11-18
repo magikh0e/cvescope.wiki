@@ -13,6 +13,21 @@ against the ranges.
 | **not_affected** | Your version is outside every affected range. Kept for the record, counted as "ruled out" on the page. |
 | **keyword** | An old CVE whose record names no product mentions your item in its text. Low confidence, hidden unless you ask (`report --keyword`, or the checkbox on the page). |
 
+## Is there a fix?
+
+Status says whether a finding applies; the **fix** state says what you can do about it. It
+comes from the same vendor data, and the page filters and groups by it (reports list it too):
+
+| Fix | Means | Read from |
+|---|---|---|
+| **available** | The vendor shipped a fixed build: update (or reboot, for a Proxmox kernel already installed) | Debian/Ubuntu fix newer than installed, VuXML or OSV "fixed in", every Proxmox PSA |
+| **not yet** | No fix released, or the vendor hasn't decided | Debian/Ubuntu open, postponed, queued for a point release, not triaged |
+| **not planned** | The vendor plans no update for this release | "no security update planned", "won't fix it", out of security support |
+| **not known** | No vendor patch data | Upstream version ranges, keyword matches |
+
+Often most "info" findings are **not yet**: Debian or Ubuntu knows about the bug and hasn't
+shipped a fix. **available** is the list an update clears.
+
 ## Debian and Ubuntu: the distro decides
 
 Distros backport fixes without changing the upstream version, so `openssh 1:9.6p1-3ubuntu13.5`

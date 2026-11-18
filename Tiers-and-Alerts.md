@@ -63,7 +63,7 @@ sent or not, so nothing piles up.
 ## Reports
 
 `cvescope report --format html|md|csv|json` writes everything in one document: counts,
-findings with their reasons and fixes, every host, the changes of the last `--days`,
+findings with their reasons, fixes and fix state, every host, the changes of the last `--days`,
 acknowledgements with notes, and blind spots. `--host` keeps one host, `--tier info` lists info
 too, and `--out ~/reports/cvescope-%Y-%m-%d.html` takes date codes for a scheduled weekly copy.
 The page's **report** links (next to the filters) produce the same for the host and tiers on
