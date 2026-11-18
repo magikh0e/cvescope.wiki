@@ -27,7 +27,8 @@ After the first sync, cvescope records events for the CVEs that touch your inven
 - a new Metasploit module, Nuclei template, Exploit-DB entry, GitHub PoC, or archive file;
 - EPSS jumped by `tiers.epss_jump` or crossed into the watch percentile;
 - CISA SSVC raised its exploitation rating;
-- a new match (a new CVE, or a new item), or a match that went away after an upgrade.
+- a new match (a new CVE, or a new item), or a match that went away after an upgrade;
+- a fix shipped: a finding went from no fix yet (or no update planned) to fix available.
 
 The **Changes** tab and `cvescope events` show them. **Out in the wild** shows recent KEV additions
 and newly weaponized CVEs whether you run the product or not.
@@ -37,6 +38,7 @@ and newly weaponized CVEs whether you run the product or not.
 ```toml
 [notify]
 min_tier = "act"          # act | watch | info
+fixes_min_tier = "info"   # optional: "a fix is out now" alerts down to this tier (default: min_tier)
 keyword_matches = false   # also alert on keyword-only matches
 
 [[notify.ntfy]]
@@ -53,7 +55,9 @@ url = "https://hooks.example.org/cvescope"   # receives {"title": ..., "message"
 ```
 
 Each `sync` sends one message per channel covering the changes at or above `min_tier`, with the
-CVE, the item, the tier and what changed. Every pending change is marked as handled after a run,
+CVE, the item, the tier and what changed. "A fix is out now" changes use `fixes_min_tier` when
+it's set, so `fixes_min_tier = "info"` tells you about every update that clears a finding while
+`min_tier` keeps the rest quiet. Every pending change is marked as handled after a run,
 sent or not, so nothing piles up.
 
 - `cvescope notify --test` sends one test message to every channel.
@@ -76,7 +80,7 @@ you've turned on, a service you've firewalled off, an upgrade that's booked. Ack
 and they leave act now, watch, the counts and the alerts:
 
 ```
-cvescope ack CVE-2013-3900 --item minitop -m "applied the opt-in fix"
+cvescope ack CVE-2013-3900 --item pc1 -m "applied the opt-in fix"
 cvescope ack CVE-2024-23897 -m "CLI disabled, upgrading Saturday" --days 7
 cvescope acks              # what's acknowledged, and whether it still holds
 cvescope unack CVE-2024-23897

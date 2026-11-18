@@ -20,10 +20,10 @@ comes from the same vendor data, and the page filters and groups by it (reports 
 
 | Fix | Means | Read from |
 |---|---|---|
-| **available** | The vendor shipped a fixed build: update (or reboot, for a Proxmox kernel already installed) | Debian/Ubuntu fix newer than installed, VuXML or OSV "fixed in", every Proxmox PSA |
+| **available** | The vendor shipped a fixed build: update (or reboot, for a Proxmox kernel already installed) | Debian/Ubuntu fix newer than installed, VuXML or OSV "fixed in", every Proxmox PSA, and for apps nobody backports to, the release the CVE record names as fixed ("< 3.5.10") |
 | **not yet** | No fix released, or the vendor hasn't decided | Debian/Ubuntu open, postponed, queued for a point release, not triaged |
 | **not planned** | The vendor plans no update for this release | "no security update planned", "won't fix it", out of security support |
-| **not known** | No vendor patch data | Upstream version ranges, keyword matches |
+| **not known** | No vendor patch data | Upstream ranges that name no fix, backported distro packages no tracker answered, keyword matches |
 
 Often most "info" findings are **not yet**: Debian or Ubuntu knows about the bug and hasn't
 shipped a fix. **available** is the list an update clears.
