@@ -88,7 +88,16 @@ PSA names, compared with the host's own package builds:
 - Kernels compare per series (7.0, 6.17, ...) against the **running** kernel. A fixed kernel that's
   installed but not booted still counts as affected, and the reason says to reboot.
 
-PSAs that name no CVE (most of them) aren't shown yet.
+PSAs that name no CVE (most of them) are findings of their own, under their PSA ID.
+
+## Findings without a CVE ID
+
+Advisories that never got a CVE are kept under their own ID: Proxmox PSAs (`PSA-2026-00100`),
+GitHub advisories (`GHSA-xxxx-xxxx-xxxx`) and other OSV.dev entries (`PYSEC-`, `GO-`, `RUSTSEC-`,
+`MAL-` for malicious package releases). They're matched, ranked, acknowledged and alerted on
+like CVEs; the page links each to its source, and search finds them by ID. With no KEV,
+Metasploit or EPSS data behind them they rank as info. An advisory that has a CVE is always shown
+under the CVE, and a PYSEC or GO copy of a GitHub advisory files under the GHSA.
 
 ## Records with no versions: NVD
 
