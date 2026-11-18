@@ -189,8 +189,10 @@ password_file = "~/.secrets/pihole"
 pin_sha256 = "..."
 ```
 
-**`homeassistant`**: Home Assistant Core, plus the OS and add-ons when the token is an admin
-token. (On Proxmox, the guest agent reports Home Assistant OS too.)
+**`homeassistant`**: Home Assistant Core, plus Home Assistant OS, the Supervisor, add-ons and
+ESPHome device firmware from Home Assistant's update entities. Any user's long-lived token
+works. Core is checked against Home Assistant's own advisories (see
+[Matching and Statuses](Matching-and-Statuses)). `addons = false` leaves add-ons out.
 
 ```toml
 [[inventory]]

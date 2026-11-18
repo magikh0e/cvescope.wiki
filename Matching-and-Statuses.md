@@ -55,6 +55,17 @@ those ranges, using pkg's own version ordering (epoch, version, port revision):
 OPNsense's `openssl35` is checked against VuXML's `openssl` entries (FreeBSD ports' OpenSSL 3.5).
 FreeBSD VMs found through Proxmox get the base-release check as well.
 
+## Home Assistant Core: its own advisories decide
+
+Home Assistant's GitHub security advisories reach OSV.dev under PyPI `homeassistant`, each listing
+every release it affects. For each CVE an advisory names:
+
+- Your release is listed → **affected**, with the advisory, the fixed release, and "update
+  available" when Home Assistant offers one.
+- It isn't → **not_affected**. This also settles keyword-only matches the advisories cover.
+
+CVEs no advisory names keep the upstream answer.
+
 ## Records with no versions: NVD
 
 Some records name your product but give no usable versions. If you turn on the optional NVD

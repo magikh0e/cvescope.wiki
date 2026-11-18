@@ -16,6 +16,7 @@ redistribute any of their data; each feed keeps its own terms.
 | [Debian security tracker](https://security-tracker.debian.org/) JSON | Fixed package version per CVE per Debian release | ~15 MB, only if you run Debian |
 | [Ubuntu OVAL](https://security-metadata.canonical.com/oval/) | Fixed package version per CVE per Ubuntu release | ~2 MB per release you run |
 | [FreeBSD VuXML](https://vuxml.freebsd.org/) | Affected package builds and base-system patch levels (what `pkg audit` reads) | ~1.4 MB, only if you run OPNsense or FreeBSD |
+| [OSV.dev](https://osv.dev/) | Home Assistant Core's advisories (PyPI `homeassistant`), every affected release listed | One small query per sync, only if you run Home Assistant |
 
 ## Optional: NVD lookup
 

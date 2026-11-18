@@ -26,8 +26,9 @@ The device was unreachable or refused the credentials, so cvescope kept the vers
 last good run. `cvescope inventory -v` shows the error.
 
 - **Pi-hole:** `Pi-hole login failed` means the password file is wrong. An app password works.
-- **Home Assistant:** the OS and add-on versions need an admin token; Core works with any
-  long-lived token. On Proxmox, the guest agent reports Home Assistant OS anyway.
+- **Home Assistant:** the OS, Supervisor and add-on versions come from update entities. If they're
+  missing, check that the token's user can see the `update.*` entities. On Proxmox, the guest
+  agent reports Home Assistant OS anyway.
 - **Proxmox guests without an OS:** the QEMU guest agent isn't installed or running in that VM.
   Containers never report a version; add a `dpkg` collector for them.
 

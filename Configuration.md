@@ -59,6 +59,7 @@ github_poc = true             # needs git
 distro = true                 # Debian/Ubuntu trackers, only for releases you run
 distro_releases = []          # e.g. ["debian:12"] to fetch one no host reports
 freebsd = true                # FreeBSD VuXML, only if you run OPNsense or FreeBSD
+osv = true                    # OSV.dev advisories, only if you run Home Assistant
 
 [[sources.local_archive]]     # optional: your own exploit / advisory folders
 name = "my archive"
