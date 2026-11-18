@@ -92,6 +92,23 @@ version = "30.0.4"
 Keys every `[[inventory]]` block accepts: `name`, `aliases = ["vendor:product", ...]`,
 `keywords = [...]` (used only for old CVEs whose records name no product), and `enabled = false`.
 
+## Hosts on the page
+
+The page groups the inventory by host, taken from item names: "OpenSSH (web1)" is on web1, and
+a Proxmox guest such as "VM 102 fw" is a host of its own. When two collectors see one machine,
+a Proxmox guest and the appliance's own collector for example, the page merges them:
+
+- A guest named like another collector's host merges by itself: "VM 102 OpnSense" files under
+  the OPNsense collector's host.
+- Anything else goes in `[hosts]`: the name the page shows, or just a guest id (which survives
+  renaming the VM), mapped to the host to file it under.
+
+```toml
+[hosts]
+"VM 103" = "Home Assistant"
+"VM 100 unifi-os" = "UniFi"
+```
+
 ## Scheduling
 
 Run `cvescope sync` every few hours. `--log FILE` appends everything a run prints to a file
