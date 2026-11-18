@@ -66,6 +66,15 @@ every release it affects. For each CVE an advisory names:
 
 CVEs no advisory names keep the upstream answer.
 
+## SBOM packages: their ecosystem's advisories decide
+
+Language packages from an SBOM (PyPI, npm, Maven, Go, crates.io, RubyGems, NuGet, Packagist,
+Hex, Pub) work the same way, with their ecosystem's advisories on OSV.dev. Many advisories have
+one affected range per release line; the installed version is checked against all of them, and
+the reason names the fix for its own line ("fixed in 2.15.0, installed 2.14.1"). Debian and
+Ubuntu packages in an SBOM go to the distro tracker, and components with a CPE are matched
+against the CVE List like any other item.
+
 ## Proxmox VE: its own advisories decide
 
 Proxmox's security advisories (PSAs, posted in its forum) name the fixed package builds, often

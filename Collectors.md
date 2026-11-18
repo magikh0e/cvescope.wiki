@@ -123,6 +123,18 @@ max_age_days = 30                  # skip stale scans
 # unversioned = true               # also services nmap couldn't version (noisy)
 ```
 
+**`sbom`**: every component of an SBOM you generated (syft, trivy, cdxgen, your build), CycloneDX
+JSON/XML or SPDX JSON/tag-value. Language packages are checked against their ecosystem's
+advisories on OSV.dev, Debian/Ubuntu packages against the distro tracker, CPEs against the CVE
+List. The components are grouped under the SBOM's own name unless you give one.
+
+```toml
+[[inventory]]
+type = "sbom"
+path = "~/sboms/*.json"            # a file, a folder or a glob
+# name = "web1"                    # optional: one host for everything
+```
+
 **`wpscan`**: WordPress core, theme and plugin versions from a WPScan JSON report.
 **`whatweb`**: web server, PHP, CMS and JavaScript library versions from WhatWeb.
 
