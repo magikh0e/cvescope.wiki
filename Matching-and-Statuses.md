@@ -31,10 +31,25 @@ shipped a fix. **available** is the list an update clears.
 A CVE record can name its fix before the release ships: OpenSSL's records said "fixed in
 3.5.10" while 3.5.9 was still the newest 3.5 release. cvescope checks the release a record (or
 VuXML) names against [endoflife.date](https://endoflife.date/)'s newest release on that line.
-Until it's out, the finding reads "fixed in 3.5.10 (not released yet: the newest 3.5 release
-is 3.5.9)" and counts as **not yet**; when it ships, it turns **available** and that's a "fix
-available" change. This covers the products endoflife.date lists with a CPE name (OpenSSL,
-OPNsense, the Linux kernel, nginx, PHP, ...); for the rest, a named fix counts as out.
+Until it's out, the finding reads "fixed in 3.5.10 (not released yet per endoflife.date: the
+newest 3.5 release is 3.5.9)" and counts as **not yet**; when it ships, it turns **available**
+and that's a "fix available" change. This covers the products endoflife.date lists with a CPE
+name (OpenSSL, OPNsense, the Linux kernel, nginx, PHP, ...); for the rest, a named fix counts
+as out.
+
+## End of life
+
+A release line past end of life gets no more fixes, so a clean CVE list for it doesn't mean
+much: the next bug stays open. The same endoflife.date data says when each line stops getting
+fixes, and an item on one that has (or will within 90 days) says so under its name on the page,
+linked to the product's endoflife.date page, and in a report's **End of life** section:
+
+- "OpenSSL 3.0 reached end of life on 2026-09-07: no more fixes; Premium support is still offered"
+- "OPNsense 26.1 reaches end of life on 2027-01-31 (in 74 days)"
+
+Distro and vendor builds are left out (Debian's or Ubuntu's packages, a Proxmox kernel): the
+distro keeps patching its build after upstream stops, so upstream's date doesn't apply to it.
+Items whose version isn't on a line endoflife.date lists aren't judged.
 
 ## Debian and Ubuntu: the distro decides
 
