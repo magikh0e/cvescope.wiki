@@ -60,6 +60,7 @@ distro = true                 # Debian/Ubuntu trackers, only for releases you ru
 distro_releases = []          # e.g. ["debian:12"] to fetch one no host reports
 freebsd = true                # FreeBSD VuXML, only if you run OPNsense or FreeBSD
 osv = true                    # OSV.dev advisories, only if you run Home Assistant
+proxmox = true                # Proxmox VE advisories (PSAs), only if you run Proxmox VE
 
 [[sources.local_archive]]     # optional: your own exploit / advisory folders
 name = "my archive"

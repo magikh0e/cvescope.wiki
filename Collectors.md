@@ -140,8 +140,10 @@ path = "~/scans/whatweb/*.json"
 
 **`proxmox`**: PVE itself plus every VM and container. VMs running the QEMU guest agent report
 their OS and kernel, so a forgotten Debian VM gets checked through the Debian tracker. Containers
-only report their OS type and show up with a hint to add a `dpkg` collector. An API token with
-the PVEAuditor role is enough.
+only report their OS type and show up with a hint to add a `dpkg` collector. The host's Proxmox
+package builds and running kernel are always read and checked against Proxmox's own advisories
+(see [Matching and Statuses](Matching-and-Statuses)). An API token with the PVEAuditor role is
+enough.
 
 ```toml
 [[inventory]]

@@ -66,6 +66,21 @@ every release it affects. For each CVE an advisory names:
 
 CVEs no advisory names keep the upstream answer.
 
+## Proxmox VE: its own advisories decide
+
+Proxmox's security advisories (PSAs, posted in its forum) name the fixed package builds, often
+one per release line ("pve-manager >= 8.2.7" for PVE 8, "7.4-19" for PVE 7). For every CVE a
+PSA names, compared with the host's own package builds:
+
+- Older than the fix for the host's release line → **affected**.
+- Not older, or the host runs a newer release than every line the PSA fixes → **not_affected**.
+  Fixes tagged for other lines are set aside, because a package's version scheme can change
+  between releases.
+- Kernels compare per series (7.0, 6.17, ...) against the **running** kernel. A fixed kernel that's
+  installed but not booted still counts as affected, and the reason says to reboot.
+
+PSAs that name no CVE (most of them) aren't shown yet.
+
 ## Records with no versions: NVD
 
 Some records name your product but give no usable versions. If you turn on the optional NVD
