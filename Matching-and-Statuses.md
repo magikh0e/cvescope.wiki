@@ -19,7 +19,7 @@ Distros backport fixes without changing the upstream version, so `openssh 1:9.6p
 can be patched against a CVE whose upstream range says 9.6p1 is affected. For Debian and Ubuntu,
 cvescope asks the distro's own data instead:
 
-- **Debian**: the Debian security tracker (via its OSV export).
+- **Debian**: the Debian security tracker's own JSON (the data its web pages show).
 - **Ubuntu**: Canonical's per-release package OVAL.
 
 Both say, per source package and release, which build fixed each CVE. cvescope compares that with
@@ -28,8 +28,13 @@ the installed build using dpkg's own version ordering. A few rules:
 - The fix is older than or equal to your build → **not_affected**.
 - The fix is newer than your build → **affected**. The reason notes Ubuntu Pro/ESM when the fix
   ships only there.
-- The distro lists it with no fix yet → **affected**.
+- The distro lists it with no fix yet → **affected**. For Debian the reason says why there's no
+  update when the tracker does: "no security update planned: Minor issue", "postponed by
+  Debian", "a fix is queued for the next point release".
+- Debian marks it not-affected for your release (the vulnerable code never shipped in it) →
+  **not_affected**.
 - Debian rates it "unimportant" (not patched by design) → **not_affected**.
+- The distro hasn't decided yet (Debian "undetermined", Ubuntu "may need fixing") → **check**.
 - The tracker doesn't list it for that package at all → **not_affected**, unless the CVE is under
   two weeks old and may not have been triaged yet.
 

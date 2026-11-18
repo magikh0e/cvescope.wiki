@@ -13,7 +13,7 @@ redistribute any of their data; each feed keeps its own terms.
 | [Exploit-DB](https://gitlab.com/exploit-database/exploitdb) index | Published exploit code | ~10 MB |
 | [PoC-in-GitHub](https://github.com/nomi-sec/PoC-in-GitHub) | GitHub repos claiming a PoC (metadata only) | ~85 MB shallow clone, needs git |
 | Your own folders | Any file that mentions a CVE ID | Local; only new files after the first scan |
-| [Debian security tracker](https://security-tracker.debian.org/) (OSV export) | Fixed package version per CVE per Debian release | ~80 MB, only if you run Debian |
+| [Debian security tracker](https://security-tracker.debian.org/) JSON | Fixed package version per CVE per Debian release | ~15 MB, only if you run Debian |
 | [Ubuntu OVAL](https://security-metadata.canonical.com/oval/) | Fixed package version per CVE per Ubuntu release | ~2 MB per release you run |
 
 ## Optional: NVD lookup
