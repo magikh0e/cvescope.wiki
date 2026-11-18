@@ -41,6 +41,20 @@ the installed build using dpkg's own version ordering. A few rules:
 This applies to `dpkg` items with os-release, osquery `deb_packages`, and Debian/Ubuntu VMs found
 through Proxmox. Only the releases your inventory runs are downloaded.
 
+## FreeBSD and OPNsense: VuXML decides what it lists
+
+OPNsense builds its packages from FreeBSD ports, and FreeBSD's VuXML (the database `pkg audit`
+reads) lists the affected version ranges per package. cvescope compares the exact package build
+(`openssl35 3.5.9`, `dnsmasq 2.93,1`) and the base release (`15.1-RELEASE-p6` as `15.1_6`) with
+those ranges, using pkg's own version ordering (epoch, version, port revision):
+
+- Inside a range → **affected**, with the fixed build in the reason.
+- Listed but outside every range → **not_affected**.
+- Not listed → the upstream answer stands. VuXML doesn't cover every CVE, so silence isn't proof.
+
+OPNsense's `openssl35` is checked against VuXML's `openssl` entries (FreeBSD ports' OpenSSL 3.5).
+FreeBSD VMs found through Proxmox get the base-release check as well.
+
 ## Records with no versions: NVD
 
 Some records name your product but give no usable versions. If you turn on the optional NVD

@@ -154,7 +154,9 @@ pin_sha256 = "..."
 ```
 
 **`opnsense`**: OPNsense, its FreeBSD base and OpenSSL, plus OpenSSH, Unbound, dnsmasq, Suricata
-and other packages that matter.
+and other packages that matter. Package builds and the base release are checked against FreeBSD's
+VuXML (see [Matching and Statuses](Matching-and-Statuses)). `packages = "all"` adds every
+installed package, the same coverage as `pkg audit` on the firewall.
 
 ```toml
 [[inventory]]
@@ -163,6 +165,7 @@ url = "https://192.168.1.1"
 key_file = "~/.secrets/opnsense-key"
 secret_file = "~/.secrets/opnsense-secret"
 pin_sha256 = "..."
+# packages = "all"
 ```
 
 **`unifi`**: the UniFi Network application and every adopted device's firmware.
