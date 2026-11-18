@@ -60,6 +60,15 @@ sent or not, so nothing piles up.
 - `cvescope sync --dry-run` prints what it would send and leaves the changes pending.
 - With no channels configured, alerts print to the console.
 
+## Reports
+
+`cvescope report --format html|md|csv|json` writes everything in one document: counts,
+findings with their reasons and fixes, every host, the changes of the last `--days`,
+acknowledgements with notes, and blind spots. `--host` keeps one host, `--tier info` lists info
+too, and `--out ~/reports/cvescope-%Y-%m-%d.html` takes date codes for a scheduled weekly copy.
+The page's **report** links (next to the filters) produce the same for the host and tiers on
+screen. The HTML report has no scripts and prints to PDF; CSV cells can't start a formula.
+
 ## Acknowledging what you've handled
 
 Some act-now entries are things you've already dealt with: a fix Microsoft made opt-in that
