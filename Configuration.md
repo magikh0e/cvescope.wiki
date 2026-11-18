@@ -58,6 +58,7 @@ exploitdb = true
 github_poc = true             # needs git
 distro = true                 # Debian/Ubuntu trackers, only for releases you run
 distro_releases = []          # e.g. ["debian:12"] to fetch one no host reports
+ubuntu_lookup = false         # true: ask Ubuntu's CVE tracker about fresh CVEs (sends their IDs)
 freebsd = true                # FreeBSD VuXML, only if you run OPNsense or FreeBSD
 osv = true                    # OSV.dev advisories, only if you run Home Assistant
 proxmox = true                # Proxmox VE advisories (PSAs), only if you run Proxmox VE

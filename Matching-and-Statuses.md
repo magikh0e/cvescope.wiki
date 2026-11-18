@@ -36,7 +36,9 @@ the installed build using dpkg's own version ordering. A few rules:
 - Debian rates it "unimportant" (not patched by design) → **not_affected**.
 - The distro hasn't decided yet (Debian "undetermined", Ubuntu "may need fixing") → **check**.
 - The tracker doesn't list it for that package at all → **not_affected**, unless the CVE is under
-  two weeks old and may not have been triaged yet.
+  two weeks old and may not have been triaged yet. For Ubuntu, `sources.ubuntu_lookup = true`
+  asks Ubuntu's CVE tracker about those fresh ones instead of waiting: not-affected settles it,
+  untriaged stays **check** with "hasn't decided yet (not triaged)".
 
 This applies to `dpkg` items with os-release, osquery `deb_packages`, and Debian/Ubuntu VMs found
 through Proxmox. Only the releases your inventory runs are downloaded.

@@ -15,6 +15,7 @@ redistribute any of their data; each feed keeps its own terms.
 | Your own folders | Any file that mentions a CVE ID | Local; only new files after the first scan |
 | [Debian security tracker](https://security-tracker.debian.org/) JSON | Fixed package version per CVE per Debian release | ~15 MB, only if you run Debian |
 | [Ubuntu OVAL](https://security-metadata.canonical.com/oval/) | Fixed package version per CVE per Ubuntu release | ~2 MB per release you run |
+| [Ubuntu CVE tracker](https://ubuntu.com/security/cves) (optional) | Ubuntu's answer for fresh CVEs its OVAL doesn't list yet | One small cached request per fresh CVE; off unless `sources.ubuntu_lookup = true` |
 | [FreeBSD VuXML](https://vuxml.freebsd.org/) | Affected package builds and base-system patch levels (what `pkg audit` reads) | ~1.4 MB, only if you run OPNsense or FreeBSD |
 | [OSV.dev](https://osv.dev/) | Advisories for Home Assistant Core and every SBOM language package (PyPI, npm, Maven, Go, ...), with the affected releases | One batch query per sync plus new or changed advisories, only if you have those |
 | [Proxmox VE advisories](https://forum.proxmox.com/threads/proxmox-virtual-environment-security-advisories.149331/) | Fixed package builds per Proxmox security advisory (PSA) | The forum thread once (~6 pages), then its last page, only if you run Proxmox VE |
