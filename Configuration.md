@@ -62,6 +62,7 @@ ubuntu_lookup = false         # true: ask Ubuntu's CVE tracker about fresh CVEs 
 freebsd = true                # FreeBSD VuXML, only if you run OPNsense or FreeBSD
 osv = true                    # OSV.dev advisories, only if you run Home Assistant
 proxmox = true                # Proxmox VE advisories (PSAs), only if you run Proxmox VE
+endoflife = true              # endoflife.date's newest releases: a fix named before it ships isn't "available"
 
 [[sources.local_archive]]     # optional: your own exploit / advisory folders
 name = "my archive"

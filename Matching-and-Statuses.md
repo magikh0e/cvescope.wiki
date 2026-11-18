@@ -20,13 +20,21 @@ comes from the same vendor data, and the page filters and groups by it (reports 
 
 | Fix | Means | Read from |
 |---|---|---|
-| **available** | The vendor shipped a fixed build: update (or reboot, for a Proxmox kernel already installed) | Debian/Ubuntu fix newer than installed, VuXML or OSV "fixed in", every Proxmox PSA, and for apps nobody backports to, the release the CVE record names as fixed ("< 3.5.10") |
-| **not yet** | No fix released, or the vendor hasn't decided | Debian/Ubuntu open, postponed, queued for a point release, not triaged |
+| **available** | The vendor shipped a fixed build: update (or reboot, for a Proxmox kernel already installed) | Debian/Ubuntu fix newer than installed, VuXML or OSV "fixed in", every Proxmox PSA, and for apps nobody backports to, the release the CVE record names as fixed ("< 3.5.10"), once that release is out |
+| **not yet** | No fix released, or the vendor hasn't decided | Debian/Ubuntu open, postponed, queued for a point release, not triaged; a fixed release a CVE record names that isn't out yet |
 | **not planned** | The vendor plans no update for this release | "no security update planned", "won't fix it", out of security support |
 | **not known** | No vendor patch data | Upstream ranges that name no fix, backported distro packages no tracker answered, keyword matches |
 
 Often most "info" findings are **not yet**: Debian or Ubuntu knows about the bug and hasn't
 shipped a fix. **available** is the list an update clears.
+
+A CVE record can name its fix before the release ships: OpenSSL's records said "fixed in
+3.5.10" while 3.5.9 was still the newest 3.5 release. cvescope checks the release a record (or
+VuXML) names against [endoflife.date](https://endoflife.date/)'s newest release on that line.
+Until it's out, the finding reads "fixed in 3.5.10 (not released yet: the newest 3.5 release
+is 3.5.9)" and counts as **not yet**; when it ships, it turns **available** and that's a "fix
+available" change. This covers the products endoflife.date lists with a CPE name (OpenSSL,
+OPNsense, the Linux kernel, nginx, PHP, ...); for the rest, a named fix counts as out.
 
 ## Debian and Ubuntu: the distro decides
 
