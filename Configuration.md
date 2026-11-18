@@ -122,7 +122,7 @@ Linux / macOS, cron:
 0 */3 * * * cvescope --log ~/.local/share/cvescope/sync.log sync
 ```
 
-Windows, Task Scheduler. In PowerShell, after `pip install .`:
+Windows, Task Scheduler. In PowerShell, after `pip install cvescope`:
 
 ```powershell
 $py = (Get-Command pythonw).Source

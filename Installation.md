@@ -9,10 +9,11 @@
 ## Install
 
 ```bash
-pip install git+https://github.com/magikh0e/cvescope
+pip install cvescope
 ```
 
-Or clone it and run it from the checkout with `python -m cvescope`:
+That's the latest release from [PyPI](https://pypi.org/project/cvescope/). For the newest code
+instead, clone it and install from the checkout (or run it there with `python -m cvescope`):
 
 ```bash
 git clone https://github.com/magikh0e/cvescope && cd cvescope
@@ -61,8 +62,10 @@ It needs its own full sync (the same ~750 MB) because it never touches your real
 ## Upgrading
 
 ```bash
-pip install --upgrade git+https://github.com/magikh0e/cvescope
+pip install --upgrade cvescope
 ```
+
+An install from a git checkout or URL is replaced by the first `pip install cvescope`.
 
 Release notes say when an upgrade benefits from a one-time `cvescope sync --rebaseline`, which
 re-imports the CVE List (for example, 0.2.0 started indexing package names).
