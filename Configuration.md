@@ -72,6 +72,7 @@ base_url = "https://example.org/exploits/"   # optional, makes the links clickab
 [notify]                      # see Tiers and Alerts
 min_tier = "act"
 fixes_min_tier = ""           # "a fix is out now" alerts down to this tier ("" = min_tier)
+end_of_life = true            # alert when an item reaches end of life (or will in 90 days)
 
 [serve]
 host = "127.0.0.1"

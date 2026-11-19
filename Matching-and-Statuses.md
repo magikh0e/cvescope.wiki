@@ -51,6 +51,11 @@ Distro and vendor builds are left out (Debian's or Ubuntu's packages, a Proxmox 
 distro keeps patching its build after upstream stops, so upstream's date doesn't apply to it.
 Items whose version isn't on a line endoflife.date lists aren't judged.
 
+Reaching end of life is also a change: when an item enters the 90-day window and again when it
+passes the date, **Changes** lists it ("OPNsense: OPNsense 26.1 reaches end of life on
+2027-01-31 (in 74 days)"), and so do reports and alerts. The first sync after upgrading only
+notes where things stand, so it doesn't list everything that's already past end of life.
+
 ## Debian and Ubuntu: the distro decides
 
 Distros backport fixes without changing the upstream version, so `openssh 1:9.6p1-3ubuntu13.5`

@@ -28,7 +28,8 @@ After the first sync, cvescope records events for the CVEs that touch your inven
 - EPSS jumped by `tiers.epss_jump` or crossed into the watch percentile;
 - CISA SSVC raised its exploitation rating;
 - a new match (a new CVE, or a new item), or a match that went away after an upgrade;
-- a fix shipped: a finding went from no fix yet (or no update planned) to fix available.
+- a fix shipped: a finding went from no fix yet (or no update planned) to fix available;
+- an item entered the 90-day window before its release line's end of life, or passed it.
 
 The **Changes** tab and `cvescope events` show them. **Out in the wild** shows recent KEV additions
 and newly weaponized CVEs whether you run the product or not.
@@ -40,6 +41,7 @@ and newly weaponized CVEs whether you run the product or not.
 min_tier = "act"          # act | watch | info
 fixes_min_tier = "info"   # optional: "a fix is out now" alerts down to this tier (default: min_tier)
 keyword_matches = false   # also alert on keyword-only matches
+end_of_life = true        # "an item reached end of life (or will in 90 days)" alerts
 
 [[notify.ntfy]]
 url = "https://ntfy.sh/pick-a-long-random-topic"
@@ -57,7 +59,9 @@ url = "https://hooks.example.org/cvescope"   # receives {"title": ..., "message"
 Each `sync` sends one message per channel covering the changes at or above `min_tier`, with the
 CVE, the item, the tier and what changed. "A fix is out now" changes use `fixes_min_tier` when
 it's set, so `fixes_min_tier = "info"` tells you about every update that clears a finding while
-`min_tier` keeps the rest quiet. Every pending change is marked as handled after a run,
+`min_tier` keeps the rest quiet. End-of-life changes aren't about a CVE, so no tier applies:
+they get an "End of life:" line whatever `min_tier` says, unless `end_of_life = false`. Every
+pending change is marked as handled after a run,
 sent or not, so nothing piles up.
 
 - `cvescope notify --test` sends one test message to every channel.
